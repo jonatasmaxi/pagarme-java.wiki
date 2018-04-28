@@ -19,7 +19,6 @@ Para instalar a nossa biblioteca em seu projeto, você deve adicionar uma depend
     * [[Assinaturas]]
     * [[Recebíveis]]
     * [[Saldo]]
-    * [[Operações de Saldo]]
     * [[Contas Bancárias]]
     * [[Recebedores]]
     * [[Antecipações]]
