@@ -221,15 +221,24 @@ tx.refund(amount);
 
 |PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
 |:----|:----|:----|:----|
-|page|_integer_|Paginação de resultados. Valor default: `null`.|`null`|
-|count|_integer_|Quantidade de registros a retornar por página. Valor default: `null`.|`null`|
+|page|_int_|Paginação de resultados. Valor default: `null`.|`null`|
+|count|_int_|Quantidade de registros a retornar por página. Valor default: `null`.|`null`|
 
 #### Exemplo
 
-```php
+```
+import java.util.Collection;
 
-/** @var $transactionList array */
-$transactionList = $pagarMe->transaction()->getList();
+import me.pagar.model.PagarMe;
+import me.pagar.model.PagarMeException;
+import me.pagar.model.Transaction;
+
+PagarMe.init("SUA_API_KEY");
+
+int count = 10;
+int page = 1;
+
+Collection<Transaction> txs = new Transaction().findCollection(count, page);
 
 ```
 
@@ -242,73 +251,20 @@ $transactionList = $pagarMe->transaction()->getList();
 
 |PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
 |:----|:----|:----|:----|
-|**transactionId**|_integer_|ID da transação previamente criada.|`194351`|
+|**id**|_int_|ID da transação previamente criada.|`32940119`|
 
 #### Exemplo
 
-```php
+```
+import me.pagar.model.PagarMe;
+import me.pagar.model.PagarMeException;
+import me.pagar.model.Transaction;
 
-/** @var $transaction \PagarMe\Sdk\Transaction\BoletoTransaction|\PagarMe\Sdk\Transaction\CreditCardTransaction */
-$transaction = $pagarMe->transaction()->get(194351);
+PagarMe.init("SUA_API_KEY");
 
+int id = 32940119;
+Transaction tx = new Transaction().find(id);
 ```
 
 
-### Obter todos os eventos de uma transação
 
-#### Descrição
-
-**negrito**: obrigatório
-
-|PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
-|:----|:----|:----|:----|
-|**transaction**|_\PagarMe\Sdk\Transaction\AbstractTransaction_|Objeto de classe que extenda `\PagarMe\Sdk\Transaction\AbstractTransaction`|`new \PagarMe\Sdk\Transaction\BoletoTransaction`|
-
-#### Exemplo
-
-```php
-
-/** @var $transaction \PagarMe\Sdk\Transaction\BoletoTransaction|\PagarMe\Sdk\Transaction\CreditCardTransaction */
-$transaction = $pagarMe->plan()->get(194351);
-
-/** @var $transactionEvents array */
-$transactionEvents = $pagarMe->transaction()->events($transaction);
-
-```
-
-### Personalizar fatura do portador (soft_descriptor)
-
-#### Descrição
-
-**negrito**: obrigatório
-
-|PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
-|:----|:----|:----|:----|
-|**amount**|_integer_|Valor a ser cobrado. Deve ser passado em centavos.|`1000`|
-|**card**|_\PagarMe\Sdk\Card\Card_|Objeto da classe `\PagarMe\Sdk\Card\Card`.|`new \PagarMe\Sdk\Card\Card`|
-|**customer**|_\PagarMe\Sdk\Customer\Customer_|Objeto da classe `\PagarMe\Sdk\Customer\Customer`.|`\PagarMe\Sdk\Customer\Customer`|
-|installments|_integer_|Quantidade de parcelas. Valor default: `1`.|`1`|
-|capture|_boolean_|Identificador de captura na transação. Ver mais detalhes [na documentação de nossa API](https://docs.pagar.me/api/#criando-uma-transacao). Valor default: `true`.|`true`|
-|postBackUrl|_string_|Endpoint do seu sistema que receberá informações a cada atualização da transação.|`http://requestb.in/pkt7pgpk`|
-|metadata|_array_|Você pode passar dados adicionais na criação da transação para posteriormente filtrar estas na nossa dashboard. Valor default: `null`|`['idProduto' => 13933139]`|
-|extraAttributes|_array_|Parâmetros avançados de transação como o soft_descriptor. Valor default `[]`|['softDescriptor' => 'Minha loja']|
-
-#### Exemplo
-
-```php
-
-/** @var $transaction \PagarMe\Sdk\Transaction\CreditCardTransaction */
-$transaction = $pagarMe->transaction()->creditCardTransaction(
-    1000,
-    /** @var $card \PagarMe\Sdk\Card\Card */
-    $card,
-    /** @var $customer \PagarMe\Sdk\Customer\Customer */
-    $customer,
-    1,
-    true,
-    'http://requestb.in/pkt7pgpk',
-    ['idProduto' => 13933139]
-    ['softDescriptor => 'Nome da minha loja']
-);
-
-```
