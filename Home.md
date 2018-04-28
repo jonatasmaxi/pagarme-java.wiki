@@ -8,7 +8,7 @@ Esta é a documentação oficial do SDK de Java, desenvolvido pelo [Pagar.me](ht
 
 2. Os exemplos de código aqui descritos trabalham a partir da importação do SDK para o seu projeto. 
 
-Para instalar a nossa biblioteca em seu projeto, você deve adicionar a seguinte dependência Maven. As instruções para realizar este procedimento estão disponíveis [aqui](https://docs.pagar.me/docs/bibliotecas-pagarme#section-java).
+Para instalar a nossa biblioteca em seu projeto, você deve adicionar uma dependência Maven. As instruções para realizar este procedimento estão disponíveis [aqui](https://docs.pagar.me/docs/bibliotecas-pagarme#section-java).
 
 ## Índice
 
