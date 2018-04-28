@@ -10,8 +10,7 @@
     * [Pagamento de boleto](#pagamento-de-boleto)
 * [Obter lista de transações](#obter-lista-de-transações)
 * [Obter uma transação realizada](#obter-uma-transação-realizada)
-* [Obter todos os eventos de uma transação](#obter-todos-os-eventos-de-uma-transação)
-* [Personalizar fatura do portador (soft_descriptor)](#personalizar-fatura-do-portador-soft_descriptor)
+
 
 ***
 
