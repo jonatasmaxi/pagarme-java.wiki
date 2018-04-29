@@ -12,11 +12,11 @@
 
 |PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
 |:----|:----|:----|:----|
-|**name**|_string_|Nome ou razão social do comprador.|`John Dove`|
-|**email**|_string_|E-mail do comprado.|`john@site.com`|
-|**documentNumber**|_string_|Número do CPF ou CNPJ do cliente.|`09130141095`|
-|**address**|_\PagarMe\Sdk\Customer\Address_|Objeto da classe `\PagarMe\Sdk\Customer\Address`.|`new \PagarMe\Sdk\Customer\Address`|
-|**phone**|_\PagarMe\Sdk\Customer\Phone_|Objeto da classe `\PagarMe\Sdk\Customer\Phone`.|`new \PagarMe\Sdk\Customer\Phone`|
+|**name**|_String_|Nome ou razão social do comprador.|`John Dove`|
+|**email**|_String_|E-mail do comprado.|`john@site.com`|
+|**documentNumber**|_String_|Número do CPF ou CNPJ do cliente.|`09130141095`|
+|**address**|_\me\pagar\model\Address_|Objeto da classe `Address`.|`new Address()`|
+|**phone**|_me\pagar\model\Phone_|Objeto da classe `Phone`.|`new Phone()`|
 |bornAt|_string_|Data de nascimento do cliente, no formato DDMMAAAA. Valor default: `null`.|`15021994`|
 |gender|_string_|Gênero do cliente. Valor default: `null`.|`M` ou `F`|
 
@@ -67,8 +67,8 @@ Customer customer = new Customer().find(12345);
 
 |PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
 |:----|:----|:----|:----|
-|page|_integer_|Paginação de resultados. Valor default: `null`.|`null`|
-|count|_integer_|Quantidade de registros a retornar por página. Valor default: `null`.|`null`|
+|page|_int_|Paginação de resultados. Valor default: `null`.|`null`|
+|count|_int_|Quantidade de registros a retornar por página. Valor default: `null`.|`null`|
 
 #### Exemplo
 
