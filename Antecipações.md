@@ -87,7 +87,7 @@ recipient.getMinAnticipationLimit(paymentDate, Timeframe.END);
 
 |PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
 |:----|:----|:----|:----|
-|**recipient**|_\PagarMe\Sdk\Recipient\Recipient_|Objeto `\PagarMe\Sdk\Recipient\Recipient` contendo Id do recebedor|`new \PagarMe\Sdk\Recipient\Recipient(['id' => 're_ci7nhf1ay0007n016wd5t22nl'])`|
+|**recipient**|_me\pagar\model\Recipient_|Objeto `Recipient` contendo Id do recebedor|`Recipient recipient = new Recipient().find("re_ciu4jif1j007td56dsm17yew9");`|
 |**bulkAnticipation**|_\me\pagar\modelBulkAnticipation\BulkAnticipation_|Objeto`BulkAnticipation` contendo Id da antecipação a ser confirmada| `BulkAnticipation anticipiation = (BulkAnticipation) recipient.findAnticipations(10, 1).toArray()[0];`|
 
 #### Exemplo
@@ -115,7 +115,7 @@ BulkAnticipation confirmedAnticipation = recipient.confirmBulkAnticipation(antic
 
 |PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
 |:----|:----|:----|:----|
-|**recipient**|_\PagarMe\Sdk\Recipient\Recipient_|Objeto `\PagarMe\Sdk\Recipient\Recipient` contendo Id do recebedor|`new \PagarMe\Sdk\Recipient\Recipient(['id' => 're_ci7nhf1ay0007n016wd5t22nl'])`|
+|**recipient**|__\me\pagar\model\Recipient__|Objeto `Recipient` contendo Id do recebedor|`Recipient recipient = new Recipient().find("re_ciu4jif1j007td56dsm17yew9");`|
 |**bulkAnticipation**|_\me\pagar\modelBulkAnticipation\BulkAnticipation_|Objeto`BulkAnticipation` contendo Id da antecipação a ser confirmada| `BulkAnticipation anticipiation = (BulkAnticipation) recipient.findAnticipations(10, 1).toArray()[0];`|
 
 #### Exemplo
@@ -144,7 +144,7 @@ BulkAnticipation cancelledAnticipation = recipient.cancelAnticipation(anticipiat
 
 |PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
 |:----|:----|:----|:----|
-|**recipient**|_\PagarMe\Sdk\Recipient\Recipient_|Objeto `\PagarMe\Sdk\Recipient\Recipient` contendo Id do recebedor|`new \PagarMe\Sdk\Recipient\Recipient(['id' => 're_ci7nhf1ay0007n016wd5t22nl'])`|
+|**recipient**|_\me\pagar\model\Recipient_|Objeto `Recipient` contendo Id do recebedor|`Recipient recipient = new Recipient().find("re_ciu4jif1j007td56dsm17yew9");`|
 |**bulkAnticipation**|_\me\pagar\modelBulkAnticipation\BulkAnticipation_|Objeto`BulkAnticipation` contendo Id da antecipação a ser confirmada| `BulkAnticipation anticipiation = (BulkAnticipation) recipient.findAnticipations(10, 1).toArray()[0];`|
 #### Exemplo
 
@@ -179,7 +179,7 @@ recipient.deleteAnticipation(createdAnticipation);
 
 |PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
 |:----|:----|:----|:----|
-|**recipient**|_\PagarMe\Sdk\Recipient\Recipient_|Objeto `\PagarMe\Sdk\Recipient\Recipient` contendo Id do recebedor|`new \PagarMe\Sdk\Recipient\Recipient(['id' => 're_ciu4jif1j007td56dsm17yew9'])`|
+|**recipient**|_\me\pagar\model\Recipient_|Objeto `Recipient` contendo Id do recebedor|`new \PagarMe\Sdk\Recipient\Recipient(['id' => 're_ciu4jif1j007td56dsm17yew9'])`|
 |page|_integer_|Paginação de resultados. Valor default: `null`.|`null`|
 |count|_integer_|Quantidade de registros a retornar por página. Valor default: `null`.|`null`|
 
