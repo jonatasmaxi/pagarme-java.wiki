@@ -29,7 +29,6 @@ Para instalar a nossa biblioteca em seu projeto, você deve adicionar uma depend
     * [[Análises Antifraude]]
     * [[Regras do Split]]
     * [[Cálculo de Pagamentos Parcelados]]
-    * [[Companhia]]
     * [[POSTback]]
 
 ## Documentação adicional
