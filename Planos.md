@@ -105,6 +105,9 @@ Collection<Plan> plans = new Plan().findCollection(count, page);
 
 #### Exemplo
 
+
+
+``
 import me.pagar.model.PagarMe;
 import me.pagar.model.PagarMeException;
 import me.pagar.model.Plan;
@@ -116,5 +119,5 @@ planF.setTrialDays(7500);
 planF.setId("ID DO PLANO A SER ATUALIZADO");
 planF.save();
 
-```
+``
 
