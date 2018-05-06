@@ -361,7 +361,28 @@ transaction.save();
 
 ```
 
+### Reembolso de boleto
 
+|PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
+|:----|:----|:----|:----|
+|**transaction**|_\me\pagar\model\Transaction|Objeto da classe `Transaction`|`new Transaction()`|
+|bank_account|_BankAccount_|Conta Bancária que receberá o valor do estorno|`BankAccount account = new BankAccount();`|
+
+```
+        PagarMe.init("SUA_API_KEY");
+        Transaction trx = new Transaction().find("3354621");
+        BankAccount account = new BankAccount();
+        account.setAgencia("0192");
+        account.setAgenciaDv("0");
+        account.setConta("03245");
+        account.setContaDv("0");
+        account.setBankCode("341");
+        account.setDocumentNumber("26268738888");
+        account.setLegalName("API BANK ACCOUNT");
+        account.save();
+        trx.refund(account);
+
+```
 
 ### Obter lista de transações
 
