@@ -80,8 +80,6 @@ subscription.save();
 #### Exemplo
 
 ```
-INSERIR EXEMPLO 
-```
         PagarMe.init("SUA_API_KEY");
         Subscription sub = new Subscription();
         Plan plan = new Plan();
