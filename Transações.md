@@ -82,6 +82,15 @@ tx.save();
 ```
 
 #####  versão 2017-08-28
+|PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
+|:----|:----|:----|:----|
+|**external_id**|_String_|ID do Cliente em sua plataforma |`4540`|
+|**type**|_Customer.Type_|Tipo do cliente (Pessoa física: Individual, pessoa jurídica: Corportation) |`Customer.Type.INDIVIDUAL`|
+|**country**|_String_|País do cliente |'br'| 
+|**documents**|_Collection<Documents>_|Conjunto de documentos do cliente.|`documents[{number:11111111111,type:cpf"}]`|
+|**phone_numbers**|_Collection<String>_|Informações referentes ao telefone do cliente |`phone_numbers:["+5511999999999"]`|
+|**billing**| me.pagar.model.Billing| Informações referentes ao endereço de cobrança do cliente | `Billing billing = new Billing();`|
+|**shippuinh**|me.pagar.model.Shipping|Informações referentes ao endereço de entrega do cliente | `Shipping shipping = new Shipping();`
 ```
 import java.util.ArrayList;
 import java.util.Collection;
