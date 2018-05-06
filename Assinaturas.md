@@ -178,7 +178,10 @@ Collection<Subscription> subs = new Subscription().findCollection(count, page);
 #### Exemplo
 
 ```
-Inserir Exemplo 
+ PagarMe.init("ak_test_PtuVPnBt7qxHN0b6ezePmfeWNqqIEd");
+ Subscription sub = new Subscription().find("ID_DA_ASSINATURA);
+/* Caso não deseje atualizar uma das informações, passe o valor 'null' */
+ sub.setUpdatableParameters(CARD_ID, CARD_HASH, "ID_DO_PLANO");
 
 ```
 
