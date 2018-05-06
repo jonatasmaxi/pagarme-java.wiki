@@ -2,6 +2,7 @@
 
 * [Criando um novo cartão para uso futuro](#criando-um-novo-cartão-para-uso-futuro)
 * [Obtendo um cartão já criado](#obtendo-um-cartão-já-criado)
+* [Criando um novo cartão para uso futuro com o card_hash](#criando-um-novo-cartão-para-uso-futuro-com-o-card_hash
 
 ### Criando um novo cartão para uso futuro
 
