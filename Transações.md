@@ -7,7 +7,6 @@
 * [Boleto](#boleto)
     * [Transação de boleto](#transação-de-boleto)
     * [Reembolso de boleto](#reembolso-de-boleto)
-    * [Pagamento de boleto](#pagamento-de-boleto)
 * [Obter lista de transações](#obter-lista-de-transações)
 * [Obter uma transação realizada](#obter-uma-transação-realizada)
 
