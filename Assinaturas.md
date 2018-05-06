@@ -77,13 +77,41 @@ subscription.save();
 |**plan**|_\me\pagar\model\Plan_|Objeto da classe `Plan`.|`new Plan()`|
 |**customer**|_\me\pagar\model\Customer_|Objeto da classe `Customer()`.|`new Customer()`|
 |postbackUrl|_String_|URL onde nosso sistema irá enviar requisições informando a cada alteração de status da assinatura em questão. Valor default: `null`.|`http://requestb.in/zyn5obzy`|
-|metadata|_array_|Você pode passar dados adicionais na criação da transação para posteriormente filtrar estas na nossa dashboard. Valor default: `null`.|`['idProduto' => 13933139]`|
 #### Exemplo
 
 ```
 INSERIR EXEMPLO 
 ```
-
+        PagarMe.init("SUA_API_KEY");
+        Subscription sub = new Subscription();
+        Plan plan = new Plan();
+        Integer amount = 15000;
+        Integer days = 30;
+        String name = "The Pro Plan - Platinum  - Best Ever";
+        plan.setCreationParameters(amount, days, name);
+        plan.save();
+        Customer customer = new Customer();
+        customer.setName("Phyneas Flyynn");
+        customer.setEmail("maximianojonatas@gmail.com");
+        customer.setDocumentNumber("11111111111");
+        Address address = new Address();        
+        address.setCity("Sao Paulo");
+        address.setComplementary("10 andar");
+        address.setNeighborhood("Vila Olimpia");
+        address.setState("SP");
+        address.setStreet("Rua Fidencio Ramos");
+        address.setStreetNumber("308");
+        address.setZipcode(("04551010"));
+        customer.setAddress(address);
+        Phone phone = new Phone();
+        phone.setDdd("11");
+        phone.setNumber("999999999");
+        customer.setPhone(phone);
+        customer.setGender("M");
+        customer.save();
+        sub.setPostbackUrl("URL DE POSTBACK");
+        sub.setBoletoSubscription(plan.getId(), customer);
+```
 
 ### Obter uma assinatura cadastrada
 
