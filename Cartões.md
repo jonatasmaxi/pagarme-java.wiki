@@ -75,6 +75,9 @@ _Exemplo de como gerar o `card_hash` [aqui](https://docs.pagar.me/v2017-08-28/re
 #### Exemplo
 
 ```
-VERIFICAR EXISTÊNCIA 
+        PagarMe.init("SUA_API_KEY");
+        Card card = new Card();
+        card.setHash("CARD_HASH");
+        card.save();
 ```
 
