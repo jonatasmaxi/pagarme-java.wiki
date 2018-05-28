@@ -24,8 +24,8 @@
 |PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
 |:----|:----|:----|:----|
 |**amount**|_int_|Valor a ser cobrado. Deve ser passado em centavos.|`int amount = 1000`|
-|**card**|_\Model\Card|Objeto da classe `Card`.|`new Card()`|
-|**customer**|_Model\Customer_|Objeto da classe `Customer`.|`new Customer()`|
+|**card**|_\me\pagar\model\Card_|Objeto da classe `Card`.|`new Card()`|
+|**customer**|_me\pagar\model\Customer_|Objeto da classe `Customer`.|`new Customer()`|
 |installments|_int_|Quantidade de parcelas. Valor default: `1`.|`1`|
 |capture|_boolean_|Identificador de captura na transação. Ver mais detalhes [na documentação de nossa API](https://docs.pagar.me/api/#criando-uma-transacao). Valor default: `true`.|`true`|
 |postBackUrl|_string_|Endpoint do seu sistema que receberá informações a cada atualização da transação.|`http://requestb.in/pkt7pgpk`|
@@ -35,144 +35,131 @@
 
 ##### versão 2013-03-13 e 2017-07-17
 ```
-PagarMeService.DefaultApiKey = "SUA_API_KEY";
+import java.util.HashMap;
+import java.util.Map;
 
-Transaction transaction = new Transaction();
+import me.pagar.model.Address;
+import me.pagar.model.Customer;
+import me.pagar.model.PagarMe;
+import me.pagar.model.PagarMeException;
+import me.pagar.model.Phone;
+import me.pagar.model.Transaction;
+import me.pagar.model.Transaction.PaymentMethod;
 
-transaction.Amount = 100;
-transaction.Card = new Card() { 
-    Id = "card_ci6l9fx8f0042rt16rtb477gj"
-};
-transaction.Customer = new Customer () {
-    Name = "Aardvark Silva",
-    Email = "aardvark.silva@pagar.me",
-    DocumentNumber = "18152564000105",
-    Address = new Address () {
-        Street = "Avenida Brigadeiro Faria Lima",
-        StreetNumber = "123",
-        Neighborhood = "Jardim Paulistano",
-        Zipcode = "01451001"
-    },
+PagarMe.init("SUA_API_KEY");
 
-    Phone = new Phone () {
-        Ddi = "55",
-        Ddd = "11",
-        Number = "23456789"
-    }
-};
-transaction.PostbackUrl = "http://requestb.in/pkt7pgpk";
-transaction.Metadata["idProduto"] = "13933139";
+Phone phone = new Phone();
+phone.setDdd("11");
+phone.setDdi("55");
+phone.setNumber("99999999");
 
-transaction.Save();
+String street = "Avenida Brigadeiro Faria Lima";
+String streetNumber = "1811";
+String neighborhood = "Jardim Paulistano";
+String zipcode = "01451001";
+Address address = new Address(street, streetNumber, neighborhood, zipcode);
+
+String name = "Aardvark Silva";
+String email = "aardvark.silva@pagar.me";
+String documentNumber = "18152564000105";
+Customer customer = new Customer(name, email);
+customer.setAddress(address);
+customer.setPhone(phone);
+customer.setDocumentNumber(documentNumber);
+
+Map<String, Object> metadata = new HashMap<String, Object>();
+metadata.put("IdProduto", 13933139);
+
+Transaction tx = new Transaction();
+tx.setCustomer(customer);
+tx.setAmount(100);
+tx.setCardId("card_ci6l9fx8f0042rt16rtb477gj");
+tx.setPaymentMethod(PaymentMethod.CREDIT_CARD);
+tx.setMetadata(metadata);
+tx.setPostbackUrl("http://requestb.in/pkt7pgpk");
+tx.save();
 ```
 
 #####  versão 2017-08-28
 |PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
 |:----|:----|:----|:----|
 |**external_id**|_String_|ID do Cliente em sua plataforma |`4540`|
-|**type**|_CustomerType_|Tipo do cliente (Pessoa física: Individual, pessoa jurídica: Corportation) |`Customer.Type.INDIVIDUAL`|
+|**type**|_Customer.Type_|Tipo do cliente (Pessoa física: Individual, pessoa jurídica: Corportation) |`Customer.Type.INDIVIDUAL`|
 |**country**|_String_|País do cliente |'br'| 
-|**documents**|_Documents[]_|Conjunto de documentos do cliente.|`documents[{number:11111111111,type:cpf"}]`|
-|**phone_numbers**|_string[]_|Informações referentes ao telefone do cliente |`phone_numbers:["+5511999999999"]`|
-|**billing**| Model/Billing| Informações referentes ao endereço de cobrança do cliente | ` new Billing();`|
-|**shipping**|Model/Shipping|Informações referentes ao endereço de entrega do cliente | `new Shipping();`
+|**documents**|_Collection<Documents>_|Conjunto de documentos do cliente.|`documents[{number:11111111111,type:cpf"}]`|
+|**phone_numbers**|_Collection<String>_|Informações referentes ao telefone do cliente |`phone_numbers:["+5511999999999"]`|
+|**billing**| me.pagar.model.Billing| Informações referentes ao endereço de cobrança do cliente | `Billing billing = new Billing();`|
+|**shipping**|me.pagar.model.Shipping|Informações referentes ao endereço de entrega do cliente | `Shipping shipping = new Shipping();`
 ```
-using System;
-using PagarMe;
-
-PagarMeService.DefaultApiKey = "API_KEY";
-PagarMeService.DefaultEncryptionKey = "ENCRYPTION_KEY";
+import java.util.ArrayList;
+import java.util.Collection;
+import me.pagar.model.Address;
+import me.pagar.model.Billing;
+import me.pagar.model.Customer;
+import me.pagar.model.Document;
+import me.pagar.model.Item;
+import me.pagar.model.PagarMe;
+import me.pagar.model.PagarMeException;
+import me.pagar.model.Shipping;
+import me.pagar.model.Transaction;
 
 Transaction transaction = new Transaction();
+Customer customer = new Customer();
+customer.setType(Customer.Type.INDIVIDUAL);
+customer.setExternalId("1001");
+customer.setName("Phineas Flynn");
+customer.setBirthday("1999-07-09");
+customer.setEmail("phineas@threestatearea.com");
+customer.setCountry("br");
 
-transaction.Amount = 2100;
-transaction.Card = new Card
-{
-  Id = "card_cj95mc28g0038cy6ewbwtwwx2"
-};
+Collection<Document> documents = new ArrayList();
+Document document = new Document();
+document.setType(Document.Type.CPF);
+document.setNumber("77551442758");
+documents.add(document);
+customer.setDocuments(documents);
 
-transaction.Customer = new Customer
-{
-  ExternalId = "#3311",
-  Name = "Rick",
-  Type = CustomerType.Individual,
-  Country = "br",
-  Email = "rick@morty.com",
-  Documents = new[]
-  {
-    new Document{
-      Type = DocumentType.Cpf,
-      Number = "11111111111"
-    },
-    new Document{
-      Type = DocumentType.Cnpj,
-      Number = "83134932000154"
-    }
-  },
-  PhoneNumbers = new string[]
-  {
-    "+5511982738291",
-    "+5511829378291"
-  },
-  Birthday = new DateTime(1991, 12, 12).ToString("yyyy-MM-dd")
-};
+Collection<String> phones = new ArrayList();
+phones.add("+5511982657575");
+customer.setPhoneNumbers(phones);
 
-transaction.Billing = new Billing 
-{
-  Name = "Morty",
-  Address = new Address()
-  {
-    Country = "br",
-    State = "sp",
-    City = "Cotia",
-    Neighborhood = "Rio Cotia",
-    Street = "Rua Matrix",
-    StreetNumber = "213",
-    Zipcode = "04250000"
-  }
-};
+Billing billing = new Billing(); 
+billing.setName("Phineas Flynn");
+Address address  = new Address(); 
+address.setCity("Santo Andre");
+address.setCountry("br");
+address.setState("sp");
+address.setNeighborhood("Parque Miami");
+address.setStreet("Rua Rio Jari");
+address.setZipcode("09133180");
+address.setStreetNumber("7");
+billing.setAddress(address);
 
-var Today = DateTime.Now;
+Shipping shipping = new Shipping();
+shipping.setAddress(address);
+shipping.setName("Phineas Flynn");
+shipping.setFee(3200);
 
-transaction.Shipping = new Shipping 
-{ 
-  Name = "Rick",
-  Fee = 100,
-  DeliveryDate = Today.AddDays(4).ToString("yyyy-MM-dd"),
-  Expedited = false,
-  Address = new Address()
-  {
-    Country = "br",
-    State = "sp",
-    City = "Cotia",
-    Neighborhood = "Rio Cotia",
-    Street = "Rua Matrix",
-    StreetNumber = "213",
-    Zipcode = "04250000"
-  }
-};
+Collection<Item> items = new ArrayList();
+Item item = new Item(); 
+item.setId("OX890");
+item.setQuantity(12);
+item.setTangible(Boolean.TRUE);
+item.setTitle("Rockets");
+item.setUnitPrice(120);
 
-transaction.Item = new[]
-{
-  new Item()
-  {
-    Id = "1",
-    Title = "Little Car",
-    Quantity = 1,
-    Tangible = true,
-    UnitPrice = 1000
-  },
-  new Item()
-  {
-    Id = "2",
-    Title = "Baby Crib",
-    Quantity = 1,
-    Tangible = true,
-    UnitPrice = 1000
-  }
-};
+transaction.setShipping(shipping);
+transaction.setBilling(billing);
+transaction.setItems(items);
+transaction.setPaymentMethod(Transaction.PaymentMethod.CREDIT_CARD);
+transaction.setAmount(4640);
+transaction.setCardHolderName("Phineas Flynn");
+transaction.setCardNumber("4242424242424242");
+transaction.setCardCvv("909");
+transaction.setCardExpirationDate("1119"); 
+transaction.setCustomer(customer);
+transaction.save();
 
-transaction.Save();
 ```
 
 
@@ -184,19 +171,23 @@ transaction.Save();
 
 |PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
 |:----|:----|:----|:----|
-|**transaction**|_Model\Transaction|Objeto da classe `Transaction`|`new Transaction()`|
+|**transaction**|_\me\pagar\model\Transaction|Objeto da classe `Transaction`|`new Transaction()`|
 |**amount**|int|valor inteiro em centavos que indica o valor que será capturado`|`int amount = 1000`|
 |**id**|int|id de uma transação autorizada |`int id = 32957400`|
 
 #### Exemplo
 
 ```
-PagarMeService.DefaultApiKey = "SUA_API_KEY";
 
-var transaction = PagarMeService.GetDefaultService().Transactions.Find("32957400");
+import me.pagar.model.PagarMe;
+import me.pagar.model.PagarMeException;
+import me.pagar.model.Transaction;
 
-transaction.Capture(1000);
+PagarMe.init("SUA_API_KEY");
 
+Transaction tx = new Transaction().find(ID_DA_TRANSACAO);
+
+tx.capture(VALOR_A_SER_CAPTURADO);
 ```
 
 ### Reembolso de cartão de crédito
@@ -207,17 +198,23 @@ transaction.Capture(1000);
 
 |PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
 |:----|:----|:----|:----|
-|**transaction**|_Model\Transaction|Objeto da classe `Transaction`|`new Transaction()`|
+|**transaction**|_\me\pagar\model\Transaction|Objeto da classe `Transaction`|`new Transaction()`|
 |amount|_integer_|Valor a ser reembolsado (ver mais detalhes [na documentação de nossa API](https://docs.pagar.me/api/#estorno-parcial-de-uma-transacao)). Deve ser passado em centavos. Valor default: `null`.|`1000`|
 
 #### Exemplo
 
 ```
-PagarMeService.DefaultApiKey = "SUA_API_KEY";
+import me.pagar.model.PagarMe;
+import me.pagar.model.PagarMeException;
+import me.pagar.model.Transaction;
+import me.pagar.model.Transaction.PaymentMethod;
 
-var transaction = PagarMeService.GetDefaultService().Transactions.Find("1627830");
+PagarMe.init("SUA_API_KEY");
 
-transaction.Refund();
+Transaction tx = new Transaction().find(1627830);
+int amount = 1000;
+tx.refund(amount);
+
 ```
 
 
@@ -233,7 +230,7 @@ transaction.Refund();
 |PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
 |:----|:----|:----|:----|
 |**amount**|_int_|Valor a ser cobrado. Deve ser passado em centavos.|`int amount = 1000`|
-|**customer**|_Model\Customer_|Objeto da classe `Customer`.|`new Customer()`|
+|**customer**|_me\pagar\model\Customer_|Objeto da classe `Customer`.|`new Customer()`|
 |installments|_int_|Quantidade de parcelas. Valor default: `1`.|`1`|
 |capture|_boolean_|Identificador de captura na transação. Ver mais detalhes [na documentação de nossa API](https://docs.pagar.me/api/#criando-uma-transacao). Valor default: `true`.|`true`|
 |postBackUrl|_string_|Endpoint do seu sistema que receberá informações a cada atualização da transação.|`http://requestb.in/pkt7pgpk`|
@@ -243,88 +240,148 @@ transaction.Refund();
 
 ##### versão 2013-03-13 e 2017-07-17
 ```
-PagarMeService.DefaultApiKey = "SUA_API_KEY";
+import java.util.HashMap;
+import java.util.Map;
 
-Transaction transaction = new Transaction();
+import me.pagar.model.Address;
+import me.pagar.model.Customer;
+import me.pagar.model.PagarMe;
+import me.pagar.model.PagarMeException;
+import me.pagar.model.Phone;
+import me.pagar.model.Transaction;
+import me.pagar.model.Transaction.PaymentMethod;
 
-transaction.Amount = 1000;
-transaction.PaymentMethod = PaymentMethod.Boleto;
-transaction.PostbackUrl = "http://requestb.in/pkt7pgpk";
-transaction.Customer = new Customer () {
-    Name = "Aardvark Silva",
-    DocumentNumber = "18152564000105",
-};
+PagarMe.init("SUA_API_KEY");
 
-transaction.Save();
+Phone phone = new Phone();
+phone.setDdd("11");
+phone.setDdi("55");
+phone.setNumber("99999999");
+
+String street = "Avenida Brigadeiro Faria Lima";
+String streetNumber = "1811";
+String neighborhood = "Jardim Paulistano";
+String zipcode = "01451001";
+Address address = new Address(street, streetNumber, neighborhood, zipcode);
+
+String name = "Aardvark Silva";
+String email = "aardvark.silva@pagar.me";
+String documentNumber = "18152564000105";
+Customer customer = new Customer(name, email);
+customer.setAddress(address);
+customer.setPhone(phone);
+customer.setDocumentNumber(documentNumber);
+
+Map<String, Object> metadata = new HashMap<String, Object>();
+metadata.put("IdProduto", 13933139);
+
+Transaction tx = new Transaction();
+tx.setCustomer(customer);
+tx.setAmount(100);
+tx.setPaymentMethod(PaymentMethod.BOLETO);
+tx.setMetadata(metadata);
+tx.setPostbackUrl("http://requestb.in/pkt7pgpk");
+tx.save();
 ```
 
 #####  versão 2017-08-28
 |PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
 |:----|:----|:----|:----|
-|**external_id**|_string_|ID do Cliente em sua plataforma |`4540`|
-|**type**|_CustomerType_|Tipo do cliente (Pessoa física: Individual, pessoa jurídica: Corportation) |`Customer.Type.INDIVIDUAL`|
+|**external_id**|_String_|ID do Cliente em sua plataforma |`4540`|
+|**type**|_Customer.Type_|Tipo do cliente (Pessoa física: Individual, pessoa jurídica: Corportation) |`Customer.Type.INDIVIDUAL`|
 |**country**|_String_|País do cliente |'br'| 
-|**documents**|_Documents[]_|Conjunto de documentos do cliente.|`documents[{number:11111111111,type:cpf"}]`|
-|**phone_numbers**|_string[]_|Informações referentes ao telefone do cliente |`phone_numbers:["+5511999999999"]`|
-|**birthday**|string | Informações referentes a data de nascimento do cliente | ` new DateTime(1991, 12, 12).ToString("yyyy-MM-dd")`|
-
+|**documents**|_Collection<Documents>_|Conjunto de documentos do cliente.|`documents[{number:11111111111,type:cpf"}]`|
+|**phone_numbers**|_Collection<String>_|Informações referentes ao telefone do cliente |`phone_numbers:["+5511999999999"]`|
+|**billing**| me.pagar.model.Billing| Informações referentes ao endereço de cobrança do cliente | `Billing billing = new Billing();`|
+|**shipping**|me.pagar.model.Shipping|Informações referentes ao endereço de entrega do cliente | `Shipping shipping = new Shipping();`
 ```
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using PagarMe;
-using Newtonsoft.Json;
-using PagarMe.Model;
-
-PagarMeService.DefaultApiKey = "SUA_CHAVE_DE_API";
-PagarMeService.DefaultEncryptionKey = "SUA_CHAVE_DE_CRIPTOGRAFIA";
+import java.util.ArrayList;
+import java.util.Collection;
+import me.pagar.model.Address;
+import me.pagar.model.Billing;
+import me.pagar.model.Customer;
+import me.pagar.model.Document;
+import me.pagar.model.Item;
+import me.pagar.model.PagarMe;
+import me.pagar.model.PagarMeException;
+import me.pagar.model.Shipping;
+import me.pagar.model.Transaction;
 
 Transaction transaction = new Transaction();
+Customer customer = new Customer();
+customer.setType(Customer.Type.INDIVIDUAL);
+customer.setExternalId("1001");
+customer.setName("Phineas Flynn");
+customer.setBirthday("1999-07-09");
+customer.setEmail("phineas@threestatearea.com");
+customer.setCountry("br");
 
-transaction.Amount = 2100;
-transaction.Card = new Card
-{
-  Id = "card_cj95mc28g0038cy6ewbwtwwx2"
-};
+Collection<Document> documents = new ArrayList();
+Document document = new Document();
+document.setType(Document.Type.CPF);
+document.setNumber("77551442758");
+documents.add(document);
+customer.setDocuments(documents);
 
-transaction.Customer = new Customer
-{
-  ExternalId = "#3311",
-  Name = "Rick",
-  Type = CustomerType.Individual,
-  Country = "br",
-  Email = "rick@morty.com",
-  Documents = new[]
-  {
-    new Document{
-      Type = DocumentType.Cpf,
-      Number = "11111111111"
-    },
-    new Document{
-      Type = DocumentType.Cnpj,
-      Number = "83134932000154"
-    }
-  },
-  PhoneNumbers = new string[]
-  {
-    "+5511982738291",
-    "+5511829378291"
-  },
-  Birthday = new DateTime(1991, 12, 12).ToString("yyyy-MM-dd")
-};
+Collection<String> phones = new ArrayList();
+phones.add("+5511982657575");
+customer.setPhoneNumbers(phones);
 
-transaction.Save();
+Billing billing = new Billing(); 
+billing.setName("Phineas Flynn");
+Address address  = new Address(); 
+address.setCity("Santo Andre");
+address.setCountry("br");
+address.setState("sp");
+address.setNeighborhood("Parque Miami");
+address.setStreet("Rua Rio Jari");
+address.setZipcode("09133180");
+address.setStreetNumber("7");
+billing.setAddress(address);
+
+Shipping shipping = new Shipping();
+shipping.setAddress(address);
+shipping.setName("Phineas Flynn");
+shipping.setFee(3200);
+
+Collection<Item> items = new ArrayList();
+Item item = new Item(); 
+item.setId("OX890");
+item.setQuantity(12);
+item.setTangible(Boolean.TRUE);
+item.setTitle("Rockets");
+item.setUnitPrice(120);
+
+transaction.setShipping(shipping);
+transaction.setBilling(billing);
+transaction.setItems(items);
+transaction.setPaymentMethod(Transaction.PaymentMethod.BOLETO);
+transaction.setCustomer(customer);
+transaction.save();
+
 ```
 
 ### Reembolso de boleto
 
 |PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
 |:----|:----|:----|:----|
-|**transaction**|_Model\Transaction|Objeto da classe `Transaction`|`new Transaction()`|
-|bank_account|_Model\BankAccount_|Conta Bancária que receberá o valor do estorno|`BankAccount account = new BankAccount();`|
+|**transaction**|_\me\pagar\model\Transaction|Objeto da classe `Transaction`|`new Transaction()`|
+|bank_account|_BankAccount_|Conta Bancária que receberá o valor do estorno|`BankAccount account = new BankAccount();`|
 
 ```
-       TBD
+        PagarMe.init("SUA_API_KEY");
+        Transaction trx = new Transaction().find("3354621");
+        BankAccount account = new BankAccount();
+        account.setAgencia("0192");
+        account.setAgenciaDv("0");
+        account.setConta("03245");
+        account.setContaDv("0");
+        account.setBankCode("341");
+        account.setDocumentNumber("26268738888");
+        account.setLegalName("API BANK ACCOUNT");
+        account.save();
+        trx.refund(account);
+
 ```
 
 ### Obter lista de transações
@@ -341,9 +398,18 @@ transaction.Save();
 #### Exemplo
 
 ```
-PagarMeService.DefaultApiKey = "SUA_API_KEY";
+import java.util.Collection;
 
-var transaction = PagarMeService.GetDefaultService().Transactions.FindAll(new Transaction());
+import me.pagar.model.PagarMe;
+import me.pagar.model.PagarMeException;
+import me.pagar.model.Transaction;
+
+PagarMe.init("SUA_API_KEY");
+
+int count = 10;
+int page = 1;
+
+Collection<Transaction> txs = new Transaction().findCollection(count, page);
 
 ```
 
@@ -361,9 +427,14 @@ var transaction = PagarMeService.GetDefaultService().Transactions.FindAll(new Tr
 #### Exemplo
 
 ```
-PagarMeService.DefaultApiKey = "SUA_API_KEY";
+import me.pagar.model.PagarMe;
+import me.pagar.model.PagarMeException;
+import me.pagar.model.Transaction;
 
-var transaction = PagarMeService.GetDefaultService().Transactions.Find("32940119");
+PagarMe.init("SUA_API_KEY");
+
+int id = 32940119;
+Transaction tx = new Transaction().find(id);
 ```
 
 
