@@ -17,14 +17,12 @@
 #### Exemplo
 
 ```
-import me.pagar.model.PagarMe;
-import me.pagar.model.PagarMeException;
-import me.pagar.model.Payable;
+PagarMeService.DefaultApiKey = "SUA_API_KEY";
+PagarMeService.DefaultEncryptionKey = "SUA_ENCRYPTION_KEY";
 
-PagarMe.init("SUA_API_KEY");
+var payable = PagarMeService.GetDefaultService().Payables.Find("573310");
 
-int payable_id = 573310;
-Payable payable = new Payable().find(payable_id);
+Console.Write(payable.Id);
 
 ```
 
@@ -32,31 +30,12 @@ Payable payable = new Payable().find(payable_id);
 
 ### Listando recebíveis cadastrados
 
-#### Descrição
-
-**negrito**: obrigatório
-
-|PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
-|:----|:----|:----|:----|
-|page|_inte_|Paginação de resultados. Valor default: `null`.|`null`|
-|count|_inte_|Quantidade de registros a retornar por página. Valor default: `null`.|`null`|
-
 #### Exemplo
 
 ```
-import java.util.Collection;
+PagarMeService.DefaultApiKey = "SUA_API_KEY";
+PagarMeService.DefaultEncryptionKey = "SUA_ENCRYPTION_KEY";
 
-import org.joda.time.DateTime;
-
-import me.pagar.model.PagarMe;
-import me.pagar.model.PagarMeException;
-import me.pagar.model.Payable;
-import me.pagar.model.filter.PayableQueriableFields;
-
-PagarMe.init("SUA_API_KEY");
-
-Integer count = 10;
-Integer page = 1;
-Collection<Payable> payables = new Payable().findCollection(count, page);
+var transaction = PagarMeService.GetDefaultService().Payables.FindAll(new Payable());
 
 ```
