@@ -8,14 +8,6 @@
 
 ### Retornando todos os POSTbacks
 
-#### Descrição
-
-**negrito**: obrigatório
-
-|PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
-|:----|:----|:----|:----|
-|**Transaction**|_me\pagar\model\Transaction_|Objeto `Transaction` contendo o id da transação relacionado às análises| `new Transaction().find('id');`|
-
 #### Exemplo
 
 ```
@@ -29,8 +21,7 @@
 
 |PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
 |:----|:----|:----|:----|
-|**Transaction**|_me\pagar\model\Transaction_|Objeto `Transaction` contendo o id da transação relacionado às análises| `new Transaction().find('id');`|
-|**postbackId**|_String_|Id do postback a ser consultado| `po_ciat6ssga0022k06ng8vxg`
+|**postbackId**|_string_|Id do postback a ser consultado| `po_ciat6ssga0022k06ng8vxg`
 #### Exemplo
 
 ```
@@ -45,8 +36,8 @@
 
 |PARÂMETRO|TIPO|DESCRIÇÃO|EXEMPLO|
 |:----|:----|:----|:----|
-|**Transaction**|_me\pagar\model\Transaction_|Objeto `Transaction` contendo o id da transação relacionado às análises| `new Transaction().find('id')`|
-|**postbackId**|_String_|Id do postback a ser reenviado| `po_ciat6ssga0022k06ng8vxg`
+|**Transaction**|_Model\Transaction_|Objeto `Transaction` contendo o id da transação cujo os postbacks precisam ser reenviados| `new Transaction().find('id')`|
+|**postbackId**|_string_|Id do postback a ser reenviado| `po_ciat6ssga0022k06ng8vxg`
 #### Exemplo
 
 ```
